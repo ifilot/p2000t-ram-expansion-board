@@ -2323,7 +2323,7 @@
 		(path "/afcaeca1-4c6f-4bc7-b842-f912f1069a8f")
 		(sheetname "/")
 		(sheetfile "p2000t-ram-expansion-board-128-512-smd-cpld.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start -1.33 1.27)
 			(end -1.33 3.87)

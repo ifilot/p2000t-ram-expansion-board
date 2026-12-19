@@ -1,7 +1,7 @@
 Name     ATF1502ASV;
 PartNo   00;
-Date     03/29/2025;
-Revision 1.0;
+Date     12/19/2026;
+Revision 2.0;
 Designer Ivo Filot;
 Company  None;
 Assembly None;
@@ -21,35 +21,36 @@ PROPERTY ATMEL {PREASSIGN = KEEP};
 /**   in ATMISP.                                                            **/
 /** ------------------------------------------------------------------------**/
 
-PIN  2 = A0;
-PIN  3 = A1;
-PIN  6 = A2;
-PIN  8 = A3;
-PIN 10 = A4;
-PIN 11 = A5;
-PIN 12 = A6;
-PIN 13 = A7;
-PIN 14 = MRQ_N;
-PIN 15 = IORQ_N;
-PIN 18 = RD_N;
-PIN 19 = CS1_N;
-PIN 20 = WR_N;
-PIN 21 = RAMS2;
-PIN 22 = RES_N;
+/* PCB rev 1 with 2x3 ISP. The earlier 2x5 board uses a different pinout. */
+PIN  2 = A7;
+PIN  3 = A6;
+PIN  6 = A5;
+PIN  8 = A4;
+PIN 10 = A3;
+PIN 11 = A2;
+PIN 12 = A1;
+PIN 13 = A0;
+PIN 14 = D7;
+PIN 15 = D6;
+PIN 18 = D5;
+PIN 19 = D4;
+PIN 20 = D3;
+PIN 21 = D2;
+PIN 22 = D1;
 PIN 23 = D0;
-PIN 25 = D1;
-PIN 27 = D2;
-PIN 28 = D3;
-PIN 30 = D4;
-PIN 31 = D5;
-PIN 33 = D6;
-PIN 34 = D7;
-PIN 35 = R0;
-PIN 37 = A13;
-PIN 38 = A14;
+PIN 25 = RES_N;
+PIN 27 = IORQ_N;
+PIN 28 = WR_N;
+PIN 30 = RD_N;
+PIN 31 = MRQ_N;
+PIN 33 = RAMS2;
+PIN 34 = CS1_N;
+PIN 35 = R3;
+PIN 37 = A14;
+PIN 38 = A13;
 PIN 42 = R1;
 PIN 43 = R2;
-PIN 44 = R3;
+PIN 44 = R0;
 
 /** Buried states **/
 Pinnode = ADDRSEL;

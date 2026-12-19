@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Philips P2000T 128KiB memory expansion board (SMD / CPLD)")
-		(date "2025-03-29")
-		(rev "0")
+		(date "2026-12-19")
+		(rev "1")
 		(comment 1 "ATF1502ALS TQFP44 CPLD is used for glue logic")
 	)
 	(lib_symbols
@@ -3621,80 +3621,79 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "atf1504_plcc44_breakout:Atmel-JTAG-10"
+		(symbol "Connector_Generic:Conn_02x03_Odd_Even"
 			(pin_names
 				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "J"
-				(at -7.62 11.43 0)
+				(at 1.27 5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
-			(property "Value" "Atmel-JTAG-10"
-				(at 2.54 11.43 0)
+			(property "Value" "Conn_02x03_Odd_Even"
+				(at 1.27 -5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
-			(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
-				(at -1.27 2.54 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at -32.385 -13.97 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Atmel 10-pin JTAG connector"
+			(property "Footprint" ""
 				(at 0 0 0)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "ki_keywords" "ATF JTAG Connector"
+			(property "Datasheet" ""
 				(at 0 0 0)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "IDC?Header*2x05* Pin?Header*2x05*"
+			(property "Description" "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(symbol "Atmel-JTAG-10_0_1"
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_2x??_*"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_02x03_Odd_Even_1_1"
 				(rectangle
-					(start -7.62 10.16)
-					(end 7.62 -10.16)
+					(start -1.27 3.81)
+					(end 3.81 -3.81)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -3703,19 +3702,83 @@
 						(type background)
 					)
 				)
-			)
-			(symbol "Atmel-JTAG-10_1_1"
-				(pin no_connect line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "NC"
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 2.667)
+					(end 2.54 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 0.127)
+					(end 2.54 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -2.413)
+					(end 2.54 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "6"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3723,35 +3786,17 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "NC"
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "Pin_2"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3759,17 +3804,17 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at -1.27 -12.7 90)
-					(length 2.54)
-					(name "GND"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_3"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "10"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3777,10 +3822,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 12.7 270)
-					(length 2.54)
-					(name "VccT"
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "Pin_4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3796,45 +3841,9 @@
 					)
 				)
 				(pin passive line
-					(at 1.27 -12.7 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 10.16 3.81 180)
-					(length 2.54)
-					(name "TCK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 10.16 1.27 180)
-					(length 2.54)
-					(name "TMS"
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3849,35 +3858,17 @@
 						)
 					)
 				)
-				(pin input line
-					(at 10.16 -1.27 180)
-					(length 2.54)
-					(name "TDO"
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "Pin_6"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 10.16 -3.81 180)
-					(length 2.54)
-					(name "TDI"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4521,12 +4512,7 @@
 		)
 		(uuid "f8231fcd-1400-4d6f-b861-bcf35adfa0b6")
 	)
-	(junction
-		(at 118.11 137.16)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "40d7c3f4-42c5-4450-aeb0-4924ec45fcaf")
-	)
+
 	(no_connect
 		(at 46.99 80.01)
 		(uuid "11dfea9d-4280-475d-b0cc-0577d61d3511")
@@ -4579,16 +4565,7 @@
 		(at 34.29 67.31)
 		(uuid "e8fc3670-dcdb-4ae9-b31d-78b3da7decad")
 	)
-	(wire
-		(pts
-			(xy 118.11 137.16) (xy 116.84 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "003d6ed0-c522-4cd6-bd8a-cc40c0573dbc")
-	)
+
 	(wire
 		(pts
 			(xy 212.09 53.34) (xy 214.63 53.34)
@@ -4609,37 +4586,7 @@
 		)
 		(uuid "77680386-0e9a-46a9-b051-285f6daae7f5")
 	)
-	(wire
-		(pts
-			(xy 118.11 137.16) (xy 119.38 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "880693ba-8a3e-4178-9654-aaec3de09aa7")
-	)
-	(wire
-		(pts
-			(xy 119.38 137.16) (xy 119.38 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bbea34f2-954e-41c6-955c-c657824bfa9d")
-	)
-	(wire
-		(pts
-			(xy 116.84 137.16) (xy 116.84 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec58e119-5e20-477a-8807-ebb1bdfafa24")
-	)
-	(global_label "~{RES}"
+	(global_label "D1"
 		(shape input)
 		(at 26.67 147.32 180)
 		(fields_autoplaced yes)
@@ -4683,7 +4630,7 @@
 			)
 		)
 	)
-	(global_label "A10"
+	(global_label "A3"
 		(shape input)
 		(at 95.25 60.96 180)
 		(fields_autoplaced yes)
@@ -4727,7 +4674,7 @@
 			)
 		)
 	)
-	(global_label "A4"
+	(global_label "A8"
 		(shape input)
 		(at 95.25 45.72 180)
 		(fields_autoplaced yes)
@@ -4749,7 +4696,7 @@
 			)
 		)
 	)
-	(global_label "A4"
+	(global_label "A3"
 		(shape input)
 		(at 26.67 121.92 180)
 		(fields_autoplaced yes)
@@ -4771,7 +4718,7 @@
 			)
 		)
 	)
-	(global_label "D0"
+	(global_label "D1"
 		(shape input)
 		(at 120.65 35.56 0)
 		(fields_autoplaced yes)
@@ -4859,7 +4806,7 @@
 			)
 		)
 	)
-	(global_label "R3"
+	(global_label "R0"
 		(shape input)
 		(at 57.15 104.14 0)
 		(fields_autoplaced yes)
@@ -4903,7 +4850,7 @@
 			)
 		)
 	)
-	(global_label "A0"
+	(global_label "A7"
 		(shape input)
 		(at 26.67 106.68 180)
 		(fields_autoplaced yes)
@@ -4947,7 +4894,7 @@
 			)
 		)
 	)
-	(global_label "A6"
+	(global_label "A1"
 		(shape input)
 		(at 26.67 127 180)
 		(fields_autoplaced yes)
@@ -4969,7 +4916,7 @@
 			)
 		)
 	)
-	(global_label "A12"
+	(global_label "A4"
 		(shape input)
 		(at 95.25 66.04 180)
 		(fields_autoplaced yes)
@@ -5035,7 +4982,7 @@
 			)
 		)
 	)
-	(global_label "A1"
+	(global_label "A6"
 		(shape input)
 		(at 26.67 109.22 180)
 		(fields_autoplaced yes)
@@ -5079,7 +5026,7 @@
 			)
 		)
 	)
-	(global_label "~{WR}"
+	(global_label "D3"
 		(shape input)
 		(at 26.67 142.24 180)
 		(fields_autoplaced yes)
@@ -5101,7 +5048,7 @@
 			)
 		)
 	)
-	(global_label "R0"
+	(global_label "R3"
 		(shape input)
 		(at 57.15 121.92 0)
 		(fields_autoplaced yes)
@@ -5167,7 +5114,7 @@
 			)
 		)
 	)
-	(global_label "D3"
+	(global_label "~{WR}"
 		(shape input)
 		(at 57.15 137.16 0)
 		(fields_autoplaced yes)
@@ -5189,7 +5136,7 @@
 			)
 		)
 	)
-	(global_label "RAMS2"
+	(global_label "D2"
 		(shape input)
 		(at 26.67 144.78 180)
 		(fields_autoplaced yes)
@@ -5211,7 +5158,7 @@
 			)
 		)
 	)
-	(global_label "A3"
+	(global_label "A4"
 		(shape input)
 		(at 26.67 119.38 180)
 		(fields_autoplaced yes)
@@ -5255,7 +5202,7 @@
 			)
 		)
 	)
-	(global_label "~{IORQ}"
+	(global_label "D6"
 		(shape input)
 		(at 26.67 134.62 180)
 		(fields_autoplaced yes)
@@ -5299,7 +5246,7 @@
 			)
 		)
 	)
-	(global_label "D4"
+	(global_label "~{RD}"
 		(shape input)
 		(at 57.15 134.62 0)
 		(fields_autoplaced yes)
@@ -5343,7 +5290,7 @@
 			)
 		)
 	)
-	(global_label "D7"
+	(global_label "D6"
 		(shape input)
 		(at 120.65 53.34 0)
 		(fields_autoplaced yes)
@@ -5409,7 +5356,7 @@
 			)
 		)
 	)
-	(global_label "A7"
+	(global_label "A5"
 		(shape input)
 		(at 95.25 53.34 180)
 		(fields_autoplaced yes)
@@ -5497,7 +5444,7 @@
 			)
 		)
 	)
-	(global_label "D5"
+	(global_label "~{MRQ}"
 		(shape input)
 		(at 57.15 132.08 0)
 		(fields_autoplaced yes)
@@ -5519,7 +5466,7 @@
 			)
 		)
 	)
-	(global_label "D6"
+	(global_label "RAMS2"
 		(shape input)
 		(at 57.15 127 0)
 		(fields_autoplaced yes)
@@ -5541,7 +5488,7 @@
 			)
 		)
 	)
-	(global_label "A13"
+	(global_label "A14"
 		(shape input)
 		(at 57.15 119.38 0)
 		(fields_autoplaced yes)
@@ -5587,13 +5534,13 @@
 	)
 	(global_label "TMS"
 		(shape input)
-		(at 128.27 121.92 0)
+		(at 113.03 123.19 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "999b51f4-f3f7-4bf9-923a-91da3c3c9661")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
@@ -5602,14 +5549,14 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
 	)
 	(global_label "TDO"
 		(shape input)
-		(at 128.27 124.46 0)
+		(at 125.73 123.19 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5673,7 +5620,7 @@
 			)
 		)
 	)
-	(global_label "~{MRQ}"
+	(global_label "D7"
 		(shape input)
 		(at 26.67 132.08 180)
 		(fields_autoplaced yes)
@@ -5695,7 +5642,7 @@
 			)
 		)
 	)
-	(global_label "D1"
+	(global_label "D0"
 		(shape input)
 		(at 120.65 38.1 0)
 		(fields_autoplaced yes)
@@ -5719,13 +5666,13 @@
 	)
 	(global_label "TDI"
 		(shape input)
-		(at 128.27 127 0)
+		(at 113.03 120.65 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "a68326c7-4bb7-499f-a11e-5ff1eeccdb34")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
@@ -5734,7 +5681,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -5783,7 +5730,7 @@
 			)
 		)
 	)
-	(global_label "A7"
+	(global_label "A0"
 		(shape input)
 		(at 26.67 129.54 180)
 		(fields_autoplaced yes)
@@ -5805,7 +5752,7 @@
 			)
 		)
 	)
-	(global_label "D7"
+	(global_label "~{CS1}"
 		(shape input)
 		(at 57.15 124.46 0)
 		(fields_autoplaced yes)
@@ -5873,13 +5820,13 @@
 	)
 	(global_label "TCK"
 		(shape input)
-		(at 128.27 119.38 0)
+		(at 113.03 125.73 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "b6534608-b1ae-40cf-b6c8-c95d01feb0f9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
@@ -5888,7 +5835,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -5915,7 +5862,7 @@
 			)
 		)
 	)
-	(global_label "A2"
+	(global_label "A10"
 		(shape input)
 		(at 95.25 40.64 180)
 		(fields_autoplaced yes)
@@ -5937,7 +5884,7 @@
 			)
 		)
 	)
-	(global_label "A3"
+	(global_label "A9"
 		(shape input)
 		(at 95.25 43.18 180)
 		(fields_autoplaced yes)
@@ -5959,7 +5906,7 @@
 			)
 		)
 	)
-	(global_label "A9"
+	(global_label "A1"
 		(shape input)
 		(at 95.25 58.42 180)
 		(fields_autoplaced yes)
@@ -5981,7 +5928,7 @@
 			)
 		)
 	)
-	(global_label "~{RD}"
+	(global_label "D5"
 		(shape input)
 		(at 26.67 137.16 180)
 		(fields_autoplaced yes)
@@ -6025,7 +5972,7 @@
 			)
 		)
 	)
-	(global_label "A2"
+	(global_label "A5"
 		(shape input)
 		(at 26.67 114.3 180)
 		(fields_autoplaced yes)
@@ -6091,7 +6038,7 @@
 			)
 		)
 	)
-	(global_label "D5"
+	(global_label "D4"
 		(shape input)
 		(at 120.65 48.26 0)
 		(fields_autoplaced yes)
@@ -6135,7 +6082,7 @@
 			)
 		)
 	)
-	(global_label "A5"
+	(global_label "A2"
 		(shape input)
 		(at 26.67 124.46 180)
 		(fields_autoplaced yes)
@@ -6157,7 +6104,7 @@
 			)
 		)
 	)
-	(global_label "A1"
+	(global_label "A11"
 		(shape input)
 		(at 95.25 38.1 180)
 		(fields_autoplaced yes)
@@ -6179,7 +6126,7 @@
 			)
 		)
 	)
-	(global_label "A0"
+	(global_label "A12"
 		(shape input)
 		(at 95.25 35.56 180)
 		(fields_autoplaced yes)
@@ -6223,7 +6170,7 @@
 			)
 		)
 	)
-	(global_label "D6"
+	(global_label "D7"
 		(shape input)
 		(at 120.65 50.8 0)
 		(fields_autoplaced yes)
@@ -6245,7 +6192,7 @@
 			)
 		)
 	)
-	(global_label "A14"
+	(global_label "A13"
 		(shape input)
 		(at 57.15 116.84 0)
 		(fields_autoplaced yes)
@@ -6355,7 +6302,7 @@
 			)
 		)
 	)
-	(global_label "A11"
+	(global_label "A2"
 		(shape input)
 		(at 95.25 63.5 180)
 		(fields_autoplaced yes)
@@ -6421,7 +6368,7 @@
 			)
 		)
 	)
-	(global_label "D4"
+	(global_label "D5"
 		(shape input)
 		(at 120.65 45.72 0)
 		(fields_autoplaced yes)
@@ -6443,7 +6390,7 @@
 			)
 		)
 	)
-	(global_label "A8"
+	(global_label "A0"
 		(shape input)
 		(at 95.25 55.88 180)
 		(fields_autoplaced yes)
@@ -6487,7 +6434,7 @@
 			)
 		)
 	)
-	(global_label "D2"
+	(global_label "~{IORQ}"
 		(shape input)
 		(at 57.15 139.7 0)
 		(fields_autoplaced yes)
@@ -6575,7 +6522,7 @@
 			)
 		)
 	)
-	(global_label "D2"
+	(global_label "D3"
 		(shape input)
 		(at 120.65 40.64 0)
 		(fields_autoplaced yes)
@@ -6597,7 +6544,7 @@
 			)
 		)
 	)
-	(global_label "A5"
+	(global_label "A7"
 		(shape input)
 		(at 95.25 48.26 180)
 		(fields_autoplaced yes)
@@ -6619,7 +6566,7 @@
 			)
 		)
 	)
-	(global_label "D3"
+	(global_label "D2"
 		(shape input)
 		(at 120.65 43.18 0)
 		(fields_autoplaced yes)
@@ -6663,7 +6610,7 @@
 			)
 		)
 	)
-	(global_label "~{CS1}"
+	(global_label "D4"
 		(shape input)
 		(at 26.67 139.7 180)
 		(fields_autoplaced yes)
@@ -6685,7 +6632,7 @@
 			)
 		)
 	)
-	(global_label "D1"
+	(global_label "~{RES}"
 		(shape input)
 		(at 57.15 144.78 0)
 		(fields_autoplaced yes)
@@ -6906,34 +6853,32 @@
 		)
 	)
 	(symbol
-		(lib_id "atf1504_plcc44_breakout:Atmel-JTAG-10")
+		(lib_id "Connector_Generic:Conn_02x03_Odd_Even")
 		(at 118.11 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "0f26c2c7-ec76-4876-a22c-02485494961d")
 		(property "Reference" "J4"
-			(at 120.1294 107.95 0)
+			(at 119.38 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "Atmel-JTAG-10"
-			(at 120.1294 110.49 0)
+		(property "Value" "ISP 2x3"
+			(at 119.38 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical"
 			(at 116.84 120.65 90)
 			(effects
 				(font
@@ -6942,7 +6887,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" " ~"
+		(property "Datasheet" ""
 			(at 85.725 137.16 0)
 			(effects
 				(font
@@ -6963,9 +6908,6 @@
 		(pin "1"
 			(uuid "b9eef8e5-1146-4dee-9643-74df567ca1f4")
 		)
-		(pin "10"
-			(uuid "01ba47e6-1b72-4423-8302-a20df9bb760c")
-		)
 		(pin "2"
 			(uuid "a5663ff7-2f27-4848-a88f-492d940b1604")
 		)
@@ -6980,15 +6922,6 @@
 		)
 		(pin "6"
 			(uuid "d5e87498-e389-480a-bfc0-136eba41f3a2")
-		)
-		(pin "7"
-			(uuid "d44d4c42-c3f2-4d43-a6ab-e8b8e2b227fd")
-		)
-		(pin "8"
-			(uuid "df7b2a1b-8de4-4ceb-b11e-3cd20868bf56")
-		)
-		(pin "9"
-			(uuid "d4635cc4-c258-405e-9952-0ca3fd5b5e55")
 		)
 		(instances
 			(project "p2000t-ram-expansion-board-128kb-smd-cpld"
@@ -7767,7 +7700,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 118.11 137.16 0)
+		(at 133.35 125.73 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7776,7 +7709,7 @@
 		(fields_autoplaced yes)
 		(uuid "3f3eb1af-109c-45bc-af50-9e88157d257a")
 		(property "Reference" "#PWR010"
-			(at 118.11 143.51 0)
+			(at 133.35 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7785,7 +7718,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 118.11 142.24 0)
+			(at 133.35 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7793,7 +7726,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 118.11 137.16 0)
+			(at 133.35 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7802,7 +7735,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 118.11 137.16 0)
+			(at 133.35 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7811,7 +7744,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 118.11 137.16 0)
+			(at 133.35 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9083,7 +9016,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "afcaeca1-4c6f-4bc7-b842-f912f1069a8f")
 		(property "Reference" "J2"
@@ -9497,7 +9430,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 118.11 110.49 0)
+		(at 133.35 120.65 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9506,7 +9439,7 @@
 		(fields_autoplaced yes)
 		(uuid "d660359e-8321-4264-bb07-dc9ab817bf6c")
 		(property "Reference" "#PWR09"
-			(at 118.11 114.3 0)
+			(at 133.35 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9515,7 +9448,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 118.11 106.9142 0)
+			(at 133.35 117.0742 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9523,7 +9456,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 118.11 110.49 0)
+			(at 133.35 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9532,7 +9465,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 118.11 110.49 0)
+			(at 133.35 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9541,7 +9474,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 118.11 110.49 0)
+			(at 133.35 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10177,6 +10110,16 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts (xy 125.73 120.65) (xy 133.35 120.65))
+		(stroke (width 0) (type default))
+		(uuid "bac2639a-8bd4-4535-aeb2-b6599657f26d")
+	)
+	(wire
+		(pts (xy 125.73 125.73) (xy 133.35 125.73))
+		(stroke (width 0) (type default))
+		(uuid "bb412dbe-f30e-4cc0-9da1-2d7e2301b75f")
 	)
 	(sheet_instances
 		(path "/"

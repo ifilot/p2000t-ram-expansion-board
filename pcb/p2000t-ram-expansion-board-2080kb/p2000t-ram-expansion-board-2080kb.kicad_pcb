@@ -11168,7 +11168,7 @@
 		)
 		(path "/7c498a7e-6d50-41f9-b1cc-37dc219c06e6")
 		(sheetfile "p2000t-ram-expansion-board-2080kb.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start -1.33 -1.33)
 			(end 0 -1.33)

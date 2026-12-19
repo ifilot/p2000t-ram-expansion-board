@@ -1,132 +1,84 @@
-# P2000T RAM expansion board
+# Philips P2000T RAM expansion boards
 
-[![GitHub tag (latest SemVer)](https://img.shields.io/github/v/tag/ifilot/p2000t-ram-expansion-board?label=version)](https://github.com/ifilot/p2000t-ram-expansion-board/releases/tag/v0.1.1)
+[![GitHub tag (latest SemVer)](https://img.shields.io/github/v/tag/ifilot/p2000t-ram-expansion-board?label=version)](https://github.com/ifilot/p2000t-ram-expansion-board/releases)
 [![Build](https://github.com/ifilot/p2000t-ram-expansion-board/actions/workflows/build.yml/badge.svg)](https://github.com/ifilot/p2000t-ram-expansion-board/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![License: CC-BY-NC-SA-4.0](https://img.shields.io/badge/license-CC--BY--NC--SA--4.0-lightgrey)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en)
 [![discord](https://img.shields.io/discord/1167925678868541451?logo=discord&logoColor=white)](https://discord.gg/YtzJTWYAxy)
 
-## Table of contents
+These six boards add 64 KiB to 2080 KiB of RAM to a Philips P2000T. They plug
+into the same expansion connector behind the cartridge slots. The main choices
+are how much memory you need, which packages you want to solder, and whether
+you have a CPLD programmer.
 
-* [Purpose](#purpose)
-* [Memory lay-out](#memory-lay-out)
-* [Installation](#installation)
-* [Testing the expansion board](#testing-the-expansion-board)
-* [Schematic](#schematic)
-* [Bill of materials](#bill-of-materials)
-* [Testing bank switching in BASIC](#testing-bank-switching-in-basic)
-* [Files](#files)
-* [Alternative RAM expansions](#alternative-ram-expansions)
-  * [SMD-128KiB version](#smd-128kib-version)
-  * [SMD-CPLD-128KiB version](#smd-cpld-128kib-version)
-  * [SMD-CPLD-512KiB version](#smd-cpld-512kib-version)
-  * [THT-1056 KiB expansion](#tht-1056-kib-expansion)
-  * [THT-2080 KiB expansion](#tht-2080-kib-expansion)
-* [License](#license)
+[Choose a board](#choose-a-board) · [Build](#board-designs) · [Install](#installation) · [Test](#testing-the-expansion-board) · [Memory map and bank switching](#memory-map-and-bank-switching) · [License](#license)
 
-> [!TIP] 
-> Have questions or comments about the **P2000T RAM expansion**? Join
-> the conversation and chat with the developers on our [Discord
-> server](https://discord.gg/YtzJTWYAxy).
+## Choose a board
 
-## Purpose
+Select a board name to jump to its design files and assembly notes. Capacities
+refer to the expansion alone. The computer's built-in 16 KiB is separate.
 
-This repository provides several RAM expansion boards for the Philips P2000T,
-ranging from 64 KiB to over 2 MiB. Options vary in complexity (THT, SMD, CPLD),
-so choose a board that fits your soldering skills and tools. A RAM tester
-utility is included to verify proper installation and functionality after
-assembly.
+| Board | Assembly | SRAM chips | CPLD programmer |
+| --- | --- | --- | --- |
+| [64 KiB](#64-kib-through-hole) | Through-hole | 2 × 32 KiB | No |
+| [128 KiB SMD](#128-kib-smd) | Surface-mount | 1 × 128 KiB | No |
+| [128 KiB CPLD](#128-kib-cpld) | Surface-mount | 1 × 128 KiB | Yes |
+| [128–512 KiB CPLD](#128-to-512-kib-cpld) | Surface-mount | 1–4 × 128 KiB | Yes |
+| [1056 KiB](#1056-kib-through-hole) | Through-hole | 1 × 32 KiB + 2 × 512 KiB | No |
+| [2080 KiB](#2080-kib-through-hole) | Through-hole | 1 × 32 KiB + 4 × 512 KiB | No |
 
-> [!IMPORTANT]
-> This repository includes various RAM expansion PCBs for the P2000T. Your
-> choice should depend on your soldering skills (THT or SMD) and available
-> tools (e.g. CPLD programmer). Review this README to find a board that
-> matches your comfort level before starting a build. 
+- **For a first through-hole build**, the 64 KiB board uses two SRAM chips
+  and standard logic. The 1056 and 2080 KiB boards also use through-hole parts.
+- **For 128 KiB**, the SMD board uses standard logic. The smaller CPLD board
+  replaces those logic chips with one programmable ATF1502.
+- **For room to add RAM later**, the four-position CPLD board starts at
+  128 KiB and takes up to four SRAM chips. It uses a different SRAM package
+  from the two single-chip boards.
 
-![ram expansion board](img/ram_expansion_placement_02.jpg)
+## Board designs
 
-## Memory lay-out
+Each [board directory](pcb/) contains a KiCad project, schematic, PCB layout
+and a `GERBERS` folder with fabrication and drill files. Use the files from
+the same directory throughout your build.
 
-The memory lay-out of the P2000T is organized as shown in the table below
+On all six boards, **fit the screw terminal at J3 and leave J2 empty**.
+The images below are Blender renders. Select one to see it at full resolution,
+or expand the panel beneath it for additional views.
 
-| Address       | Description      |
-| ------------- | ---------------- |
-| 0x0000-0x1000 | Monitor rom      |
-| 0x1000-0x4FFF | Cartridge        |
-| 0x5000-0x5FFF | Video memory     |
-| 0x6000-0x9FFF | RAM memory       |
-| 0xA000-0xDFFF | 16 KiB expansion |
-| 0xE000-0xFFFF | 8 KiB banks      |
+### 64 KiB through-hole
 
-For the default 16 KiB stock model, only the memory at `0x6000-0x9FFF` is
-available. The most simple expansion board adds 64k memory such that an
-additional 16 KiB of RAM is available at `0xA000-0xDFFF` and another 48 KiB
-using bank switching. Bank switching means that you can only access 8 KiB of the
-48 KiB at a time, depending on the value of a register which can be accessed via
-an `OUT` instruction at `0x94`. This register can hold values of `0-5`,
-amounting to 6x8 KiB = 48 KiB of bankable memory.
+[KiCad project](pcb/p2000t-ram-expansion-board/) · [Gerbers and drill files](pcb/p2000t-ram-expansion-board/GERBERS/) · [Compare boards](#choose-a-board)
 
-## Installation
+Two 32 KiB SRAM chips provide 16 KiB of fixed memory and six switchable
+8 KiB banks. The 74HC173 stores the bank selection.
 
-To install the expansion board, you need to plug in the expansion board on the
-corresponding expansion 2x20 male pin header on the male board. This pin header
-is found directly behind the cartridge slots. Furthermore, you need to solder
-a GND and a 5V line onto the power PCB (see image below) and insert that in the
-screw terminal of the expansion board.
+<details>
+<summary>64 KiB schematic and bill of materials</summary>
 
-> [!WARNING]  
-> Please check carefully that the polarity is correct. Although the board comes
-> with reverse polarity protection in the form of a diode, it is always better
-> to check twice before turning on the power.
+![64 KiB board schematic with two 62256 SRAMs and a 74HC173 bank register](pcb/p2000t-ram-expansion-board/p2000t-ram-expansion-board.svg)
 
-In the image below, you see a GND (black) and a 5V (red) line attached to the
-power PCB. Please ensure you solder the lines to the correct pins and check
-with a multimeter before connecting to the RAM expansion board.
+| Reference | Qty | Part |
+| --- | ---: | --- |
+| U1 | 1 | 74HC04 hex inverter |
+| U2, U4 | 2 | CY62256-70PC, 32 KiB SRAM |
+| U3 | 1 | 74HC00 quad NAND gate |
+| U5 | 1 | 74HC688 8-bit comparator |
+| U6 | 1 | 74HC32 quad OR gate |
+| U7 | 1 | 74HC173 4-bit register |
+| U8 | 1 | 74HC245 octal bus transceiver |
+| U9 | 1 | 74HC157 quad 2-to-1 multiplexer |
+| C1, C2, C4–C10 | 9 | 100 nF (0.1 µF) capacitor |
+| C3 | 1 | 220 µF electrolytic capacitor (100 µF also works) |
+| D1 | 1 | 1N4148 diode |
+| J1 | 1 | 2 × 20 female connector, 2.54 mm pitch |
+| J3 | 1 | Two-position screw terminal, 5.08 mm pitch |
 
-![attaching GND and 5V wire to power PCB](img/ram_expansion_power.jpg)
+</details>
 
-Consult the image below for the correct voltages between the pins.
+[![Two socketed SRAM chips and through-hole logic ICs](img/renders/p2000t-64kb.png)](img/renders/p2000t-64kb.png)
 
-![voltages on the power PCB](img/voltage_indicator_power_rail.png)
-
-> [!WARNING]  
-> Please check with a multimeter that you did not short-circuit any of the power
-> lines on the POWER PCB. Please check this at least two times before turning on
-> your P2000T. Short-circuiting of any of the power rails can cause permanent
-> damage your machine.
-
-## Testing the expansion board
-
-This repository comes bundled with a RAM testing utility. Write the RAM testing
-utility to a SLOT1 cartridge and boot your P2000T with this program in SLOT1.
-The RAM testing utility will perform an extensive test of the memory and show
-any errors it encounters.
-
-![completed RAM test](img/ramtester.png)
-
-## Schematic
-
-The schematic for the RAM expansion board is shown below. The ram expansion
-board essentially hosts two 32 KiB RAM chips and a bank register. Using a small
-set of additional logic chips, the line decoding and bank switching is handled.
-
-![voltages on the power PCB](pcb/p2000t-ram-expansion-board/p2000t-ram-expansion-board.svg)
-
-## Bill of materials
-
-* 1x74HC00 (quad NAND-gate)
-* 1x74HC04 (hex inverter)
-* 1x74HC32 (quad OR-gate)
-* 1x74HC157 (quad 2-input multiplexer)
-* 1x74HC173 (quad positive edge triggered D-type flip-flop)
-* 1x74HC688 (8-bit magnitude comparator)
-* 1x74HC245 (octal bus transceiver)
-* 2x62256 (32 KiB SRAM)
-* 1x220uF capacitor (100uF also works)
-* 8x0.1uF capacitor
-* 1x1N4148 diode
-* 1x 40 pin female pin header (2x20 pins; 2.54mm spacing)
-* 1x screw terminal
+<details>
+<summary>Bare and assembled boards</summary>
 
 **Unpopulated PCB**
 
@@ -136,72 +88,20 @@ set of additional logic chips, the line decoding and bank switching is handled.
 
 ![Populated RAM board](img/ram_expansion_board_02.jpg)
 
-## Testing bank switching in BASIC
+</details>
 
-If you want to test the bank switching functionality in BASIC, you can use
-the following instructions after booting the machine.
+### 128 KiB SMD
 
-First, we need to set the top of BASIC to `0x9000`.
+[KiCad project](pcb/p2000t-ram-expansion-board-128kb-smd/) · [Gerbers and drill files](pcb/p2000t-ram-expansion-board-128kb-smd/GERBERS/) · [Compare boards](#choose-a-board)
 
-```
-CLEAR 50,&H9000
-```
+This board pairs one `CY62128ELL-45SX` SRAM with 74HC logic. It provides
+16 KiB of fixed memory and fourteen 8 KiB banks. You can read back the
+selected bank from I/O port `0x94`.
 
-The reason we do this is to ensure that the stack is not residing at the top 8
-KiB because those bytes will become inaccessible after bank switching. Next, we
-will first write a value to memory address `0xE000`, check that this value is
-properly written, change to another bank and read from the same memory address.
-A different value should be returned (typically 0). Next, we write a different
-value to the `0xE000` and change bank to the initial bank. The original value
-should now be correctly retrieved. The procedure is performed using the
-following (very small) snippet of BASIC code.
+[![One SRAM chip and surface-mount logic ICs](img/renders/p2000t-128kb-smd.png)](img/renders/p2000t-128kb-smd.png)
 
-```
-10 POKE &HE000,42
-20 PRINT(PEEK(&HE000))
-30 OUT &H94,1
-40 PRINT(PEEK(&HE000))
-50 POKE &HE000,43
-60 OUT &H94,0
-70 PRINT(PEEK(&HE000))
-```
-After entering in these instructions, type `RUN`. The output of this code should
-be something similar to the code as shown below. The second value might be
-potentially different, depending on earlier memory operations, though is
-expected to be a zero on a fresh boot of the machine.
-
-```
-42
-0
-42
-```
-
-## Files
-
-* [KiCad schematics](pcb/p2000t-ram-expansion-board)
-* [RAM tester utility](ramtester)
-
-## Alternative RAM expansions
-
-### SMD-128KiB version
-
-Next to the 64 KiB memory expansion using
-[DIP](https://en.wikipedia.org/wiki/Dual_in-line_package) chips, there is also a
-128 KiB memory expansion using
-[SMD](https://en.wikipedia.org/wiki/Surface-mount_technology) chips. Because of
-the typical lower price of this last category of chips, this memory expansion is
-a bit cheaper to produce. It does require you to be proficient in soldering on
-SMD components.
-
-The 128 KiB memory expansion uses a single `CY62128ELL-45SX` 128 KiB memory
-chip. The lower 16 KiB of this chip can be accessed at `0xA000-0xDFFF`. The
-remaining 112 KiB are available as 14 banks of 8 KiB each at `0xE000-0xFFFF`.
-Similar to the other memory expansion boards, bank switching proceeds by writing
-a value to I/O port `0x94`. One can also read back the current bank from this
-port.
-
-The source files for this board can be found
-[here](pcb/p2000t-ram-expansion-board-128kb-smd/).
+<details>
+<summary>Bare, assembled and installed boards</summary>
 
 **Unpopulated PCB**
 
@@ -213,16 +113,35 @@ The source files for this board can be found
 
 **Installed PCB**
 
-![Installed 1056 KiB RAM board](img/ram_expansion_board_128_03.jpg)
+![Installed 128 KiB SMD RAM board](img/ram_expansion_board_128_03.jpg)
 
-### SMD-CPLD-128KiB version
+</details>
 
-To cut down costs even further, there is also a CUPL version. Besides the
-`CY62128ELL-45SX`, the PCB only hosts one other chip: a `ATF1502`. All glue
-logic required for the RAM expansion board is basically programmed on this chip.
+### 128 KiB CPLD
 
-The source files for this board can be found
-[here](pcb/p2000t-ram-expansion-board-128-512-smd-cpld).
+[KiCad project](pcb/p2000t-ram-expansion-board-128kb-smd-cpld/) · [Gerbers and drill files](pcb/p2000t-ram-expansion-board-128kb-smd-cpld/GERBERS/) · [CPLD source and build script](pcb/p2000t-ram-expansion-board-128kb-smd-cpld/cupl/) · [Compare boards](#choose-a-board)
+
+This compact board pairs one `CY62128ELL-45SX` SRAM with an ATF1502 CPLD.
+It has the same memory map as the 128 KiB SMD board.
+
+**Identify the revision before programming.** Revision 1 has six ISP holes at
+J4. The earlier 10-pin board uses a different CPLD pinout. Revision 1 keeps
+the P2000T connector pinout and all 86 solder paste openings, so you can reuse
+the original stencil.
+
+For revision 1, use the [CPLD programming instructions](#programming-the-cpld)
+and leave J4 unpopulated. Viewed from the component side with J1 at the bottom,
+the square pad is pin 1. Pin 2 connects to the board's +5 V rail.
+
+| J4 | Left | Centre | Right |
+| --- | --- | --- | --- |
+| Top | 1 TDI | 3 TMS | 5 TCK |
+| Bottom | 2 +5 V | 4 TDO | 6 GND |
+
+[![One SRAM chip, a CPLD and six empty ISP holes at J4](img/renders/p2000t-128kb-smd-cpld.png)](img/renders/p2000t-128kb-smd-cpld.png)
+
+<details>
+<summary>Earlier 10-pin version — bare and assembled boards</summary>
 
 **Unpopulated PCB**
 
@@ -232,13 +151,25 @@ The source files for this board can be found
 
 ![Populated RAM board](img/ram_expansion_board_128_cpld-02.jpg)
 
-### SMD-CPLD-512KiB version
+</details>
 
-Moving beyond the 128 KiB limit, there is also a versatile SMD-type board
-that admits 1-4 `CY62128ELL-45SX` 128 KiB memory chips.
+### 128 to 512 KiB CPLD
 
-The source files for this board can be found
-[here](pcb/p2000t-ram-expansion-board-128-512-smd-cpld).
+[KiCad project](pcb/p2000t-ram-expansion-board-128-512-smd-cpld/) · [Gerbers and drill files](pcb/p2000t-ram-expansion-board-128-512-smd-cpld/GERBERS/) · [CPLD source and build script](pcb/p2000t-ram-expansion-board-128-512-smd-cpld/cupl/) · [Compare boards](#choose-a-board)
+
+This board has four 128 KiB SRAM positions and a 10-pin JTAG connector.
+Use the TSOP-I-32 footprint with 0.5 mm pin pitch. The single-chip boards
+use a wider 1.27 mm pitch.
+
+Fit U2 first, then add U3, U4 and U5 in order. Each additional chip adds
+sixteen 8 KiB banks. The render shows all four positions populated.
+Use the [CPLD programming instructions](#programming-the-cpld) with this board's
+own source files.
+
+[![All four 128 KiB SRAM positions populated](img/renders/p2000t-128-512-smd-cpld.png)](img/renders/p2000t-128-512-smd-cpld.png)
+
+<details>
+<summary>Assembled and installed boards</summary>
 
 **Installed PCB**
 
@@ -248,16 +179,20 @@ The source files for this board can be found
 
 ![Populated RAM board](img/ram_expansion_board_512_02.jpg)
 
-### THT-1056 KiB expansion
+</details>
 
-This board uses a single 32 KiB static RAM chip to provide 2x16 KiB on
-`0xA000-0xDFFF` and two 512 KiB static RAM chips to provide another 128x8 KiB on
-`0xE000-0xFFFF`. The way this board works is very similar to the regular 64 KiB
-board. The highest bit in the bank register toggle the 16 KiB banking while the
-lower 7 bits provide the banking for the 8 KiB of memory.
+### 1056 KiB through-hole
 
-The source files for this board can be found
-[here](pcb/p2000t-ram-expansion-board-1056kb/).
+[KiCad project](pcb/p2000t-ram-expansion-board-1056kb/) · [Gerbers and drill files](pcb/p2000t-ram-expansion-board-1056kb/GERBERS/) · [Compare boards](#choose-a-board)
+
+One 32 KiB SRAM provides two selectable 16 KiB banks. Two 512 KiB SRAMs
+provide another 128 banks of 8 KiB each. Both selections share port `0x94`,
+so changing the upper bank can also change the lower bank if you change bit 7.
+
+[![Two 512 KiB SRAM chips and one 32 KiB SRAM chip](img/renders/p2000t-1056kb.png)](img/renders/p2000t-1056kb.png)
+
+<details>
+<summary>Bare, assembled and installed boards</summary>
 
 **Unpopulated PCB**
 
@@ -271,16 +206,20 @@ The source files for this board can be found
 
 ![Installed 1056 KiB RAM board](img/ram_expansion_board_1056_01.jpg)
 
-### THT-2080 KiB expansion
+</details>
 
-This board uses a single 32 KiB static RAM chip to provide 2x16 KiB on
-`0xA000-0xDFFF` and four 512 KiB static RAM chips to provide another 256x8 KiB
-on `0xE000-0xFFFF`. This board requires two bank registers, one 8-bit bank
-register exposed on I/O port `0x94` and another two-bit bank register on I/O
-port `0x95` (only one bit of the two-bit bank register is used).
+### 2080 KiB through-hole
 
-The source files for this board can be found
-[here](pcb/p2000t-ram-expansion-board-2080kb/).
+[KiCad project](pcb/p2000t-ram-expansion-board-2080kb/) · [Gerbers and drill files](pcb/p2000t-ram-expansion-board-2080kb/GERBERS/) · [Compare boards](#choose-a-board)
+
+This is the largest expansion. One 32 KiB SRAM provides two selectable 16 KiB
+banks, and four 512 KiB SRAMs provide 256 banks of 8 KiB each. Separate ports
+let you switch the two memory regions independently.
+
+[![Four 512 KiB SRAM chips and one 32 KiB SRAM chip](img/renders/p2000t-2080kb.png)](img/renders/p2000t-2080kb.png)
+
+<details>
+<summary>Assembled and installed boards</summary>
 
 **Populated PCB**
 
@@ -290,9 +229,146 @@ The source files for this board can be found
 
 ![Installed 2080 KiB RAM board](img/ram_expansion_board_2080_02.jpg)
 
+</details>
+
+## Programming the CPLD
+
+Only the two CPLD designs need this step. They use **the same source filename
+but different pin assignments**. Choose the directory that matches the PCB.
+
+- [128 KiB CPLD, revision 1 with six ISP holes](pcb/p2000t-ram-expansion-board-128kb-smd-cpld/cupl/)
+- [128–512 KiB CPLD with four SRAM positions](pcb/p2000t-ram-expansion-board-128-512-smd-cpld/cupl/)
+
+With WinCUPL installed, open a Windows command prompt in the selected
+`cupl` directory and run
+
+```bat
+cupl.bat p2k-ramexp-smd-cpld.pld
+```
+
+Check that the fitter reports success. Load the resulting
+`p2k-ramexp-smd-cpld.jed` into your programmer and program the ATF1502 via J4.
+
+## Installation
+
+The following steps apply to all six boards.
+
+> [!WARNING]
+> Disconnect the P2000T from power before fitting the board or soldering.
+> A short between power rails can permanently damage the computer.
+
+1. Locate the 2 × 20 pin header on the mainboard directly behind the cartridge
+   slots. Align J1 with both rows of pins and seat the expansion board.
+
+   ![Expansion board fitted behind the P2000T cartridge slots](img/ram_expansion_placement_02.jpg)
+
+2. Identify ground and +5 V on the power supply board using the diagram.
+
+   ![Power supply pin voltages and ground connections](img/voltage_indicator_power_rail.png)
+
+3. Solder one wire to ground and one to +5 V. The example uses black for
+   ground and red for +5 V.
+
+   ![Black ground wire and red +5 V wire soldered to the power supply board](img/ram_expansion_power.jpg)
+
+4. Verify the wiring with a multimeter before connecting the leads to J3.
+   Connect ground to **−** and +5 V to **+**. Leave J2 empty.
+5. Before powering on, double-check polarity and use the multimeter to check
+   for shorts between the supply rails.
+
+## Testing the expansion board
+
+### RAM tester cartridge
+
+The [RAM tester](ramtester/) counts distinct 8 KiB banks, checks the bank
+register and writes test patterns to RAM. Save any work first. The tests
+overwrite memory.
+
+1. Download `RAMTEST.BIN` from the [project releases](https://github.com/ifilot/p2000t-ram-expansion-board/releases).
+2. Write the binary to a SLOT1 cartridge, insert it in SLOT1 and boot the P2000T.
+3. Compare the detected bank count with the [bank table](#bank-selection).
+   Check the register readback and memory results as well as the final summary.
+
+![RAM tester showing the results of a completed test](img/ramtester.png)
+
+### Testing bank switching in BASIC
+
+This quick check writes two different values to the same address in two banks.
+Start a fresh BASIC session and enter the following command to keep BASIC's
+stack below the expansion memory.
+
+```basic
+CLEAR 50,&H9000
+```
+
+Enter the program and type `RUN`. It selects bank 0 explicitly, switches to
+bank 1, then returns to bank 0.
+
+```basic
+10 OUT &H94,0
+20 POKE &HE000,42
+30 PRINT PEEK(&HE000)
+40 OUT &H94,1
+50 POKE &HE000,43
+60 PRINT PEEK(&HE000)
+70 OUT &H94,0
+80 PRINT PEEK(&HE000)
+```
+
+The expected output is
+
+```text
+42
+43
+42
+```
+
+The last `42` shows that bank 0 retained its value when you wrote `43` to
+bank 1. Use the cartridge tester to check the remaining banks.
+
+## Memory map and bank switching
+
+The P2000T can access 24 KiB of expansion RAM at a time. Bank switching
+changes which part of the expansion appears at a given address.
+
+| Address range | Size | Contents |
+| --- | ---: | --- |
+| `0x0000–0x0FFF` | 4 KiB | Monitor ROM |
+| `0x1000–0x4FFF` | 16 KiB | Cartridge |
+| `0x5000–0x5FFF` | 4 KiB | Video memory |
+| `0x6000–0x9FFF` | 16 KiB | Built-in RAM |
+| `0xA000–0xDFFF` | 16 KiB | Lower expansion window |
+| `0xE000–0xFFFF` | 8 KiB | Upper expansion window |
+
+### Bank selection
+
+Write to I/O port `0x94` to select the upper bank. Bank numbers start at zero.
+For example, the 64 KiB board reserves 16 KiB for the lower window. The
+remaining 48 KiB gives six upper banks, numbered 0 through 5.
+
+| Expansion | Lower 16 KiB window | Upper 8 KiB banks | Upper bank numbers |
+| --- | --- | ---: | --- |
+| 64 KiB | Fixed | 6 | 0–5 |
+| 128 KiB, any design | Fixed | 14 | 0–13 |
+| 256 KiB | Fixed | 30 | 0–29 |
+| 384 KiB | Fixed | 46 | 0–45 |
+| 512 KiB | Fixed | 62 | 0–61 |
+| 1056 KiB | Bit 7 of `0x94` | 128 | 0–127 |
+| 2080 KiB | Bit 0 of `0x95` | 256 | 0–255 |
+
+On the **1056 KiB** board, bits 0–6 of `0x94` select the upper bank.
+For example, `0x03` and `0x83` both select upper bank 3 but select different
+lower banks. On the **2080 KiB** board, all eight bits of `0x94` select the
+upper bank. Write 0 or 1 to `0x95` to select the lower bank.
+
+## Support
+
+For build questions, join the [P2000T discussion on Discord](https://discord.gg/YtzJTWYAxy).
+Include the board capacity and revision so others can identify your design.
+
 ## License
 
-* All source code, i.e. the [ram tester utility](ramtester)
-  are released under a [GPLv3 license](https://www.gnu.org/licenses/gpl-3.0.html).
-* The hardware files (KiCad schematics) are released under the 
-  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
+- All source code, including the [RAM tester](ramtester/), is released under the
+  [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html).
+- The hardware files (KiCad schematics) are released under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
