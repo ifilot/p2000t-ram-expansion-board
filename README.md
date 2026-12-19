@@ -75,18 +75,18 @@ Two 32 KiB SRAM chips provide 16 KiB of fixed memory and six switchable
 
 </details>
 
-[![Two socketed SRAM chips and through-hole logic ICs](img/renders/p2000t-64kb.png)](img/renders/p2000t-64kb.png)
+[![Two socketed SRAM chips and through-hole logic ICs](img/previews/p2000t-64kb.webp)](img/renders/p2000t-64kb.png)
 
 <details>
 <summary>Bare and assembled boards</summary>
 
 **Unpopulated PCB**
 
-![Unpopulated RAM board](img/ram_expansion_board_01.jpg)
+[![Unpopulated RAM board](img/previews/ram_expansion_board_01.webp)](img/ram_expansion_board_01.jpg)
 
 **Populated PCB**
 
-![Populated RAM board](img/ram_expansion_board_02.jpg)
+[![Populated RAM board](img/previews/ram_expansion_board_02.webp)](img/ram_expansion_board_02.jpg)
 
 </details>
 
@@ -98,22 +98,22 @@ This board pairs one `CY62128ELL-45SX` SRAM with 74HC logic. It provides
 16 KiB of fixed memory and fourteen 8 KiB banks. You can read back the
 selected bank from I/O port `0x94`.
 
-[![One SRAM chip and surface-mount logic ICs](img/renders/p2000t-128kb-smd.png)](img/renders/p2000t-128kb-smd.png)
+[![One SRAM chip and surface-mount logic ICs](img/previews/p2000t-128kb-smd.webp)](img/renders/p2000t-128kb-smd.png)
 
 <details>
 <summary>Bare, assembled and installed boards</summary>
 
 **Unpopulated PCB**
 
-![Unpopulated RAM board](img/ram_expansion_board_128_01.jpg)
+[![Unpopulated RAM board](img/previews/ram_expansion_board_128_01.webp)](img/ram_expansion_board_128_01.jpg)
 
 **Populated PCB**
 
-![Populated RAM board](img/ram_expansion_board_128_02.jpg)
+[![Populated RAM board](img/previews/ram_expansion_board_128_02.webp)](img/ram_expansion_board_128_02.jpg)
 
 **Installed PCB**
 
-![Installed 128 KiB SMD RAM board](img/ram_expansion_board_128_03.jpg)
+[![Installed 128 KiB SMD RAM board](img/previews/ram_expansion_board_128_03.webp)](img/ram_expansion_board_128_03.jpg)
 
 </details>
 
@@ -138,18 +138,18 @@ the square pad is pin 1. Pin 2 connects to the board's +5 V rail.
 | Top | 1 TDI | 3 TMS | 5 TCK |
 | Bottom | 2 +5 V | 4 TDO | 6 GND |
 
-[![One SRAM chip, a CPLD and six empty ISP holes at J4](img/renders/p2000t-128kb-smd-cpld.png)](img/renders/p2000t-128kb-smd-cpld.png)
+[![One SRAM chip, a CPLD and six empty ISP holes at J4](img/previews/p2000t-128kb-smd-cpld.webp)](img/renders/p2000t-128kb-smd-cpld.png)
 
 <details>
 <summary>Earlier 10-pin version — bare and assembled boards</summary>
 
 **Unpopulated PCB**
 
-![Unpopulated RAM board](img/ram_expansion_board_128_cpld-01.jpg)
+[![Unpopulated RAM board](img/previews/ram_expansion_board_128_cpld-01.webp)](img/ram_expansion_board_128_cpld-01.jpg)
 
 **Populated PCB**
 
-![Populated RAM board](img/ram_expansion_board_128_cpld-02.jpg)
+[![Populated RAM board](img/previews/ram_expansion_board_128_cpld-02.webp)](img/ram_expansion_board_128_cpld-02.jpg)
 
 </details>
 
@@ -166,18 +166,18 @@ sixteen 8 KiB banks. The render shows all four positions populated.
 Use the [CPLD programming instructions](#programming-the-cpld) with this board's
 own source files.
 
-[![All four 128 KiB SRAM positions populated](img/renders/p2000t-128-512-smd-cpld.png)](img/renders/p2000t-128-512-smd-cpld.png)
+[![All four 128 KiB SRAM positions populated](img/previews/p2000t-128-512-smd-cpld.webp)](img/renders/p2000t-128-512-smd-cpld.png)
 
 <details>
 <summary>Assembled and installed boards</summary>
 
 **Installed PCB**
 
-![Installed RAM board](img/ram_expansion_board_512_01.jpg)
+[![Installed RAM board](img/previews/ram_expansion_board_512_01.webp)](img/ram_expansion_board_512_01.jpg)
 
 **Populated PCB**
 
-![Populated RAM board](img/ram_expansion_board_512_02.jpg)
+[![Populated RAM board](img/previews/ram_expansion_board_512_02.webp)](img/ram_expansion_board_512_02.jpg)
 
 </details>
 
@@ -189,22 +189,22 @@ One 32 KiB SRAM provides two selectable 16 KiB banks. Two 512 KiB SRAMs
 provide another 128 banks of 8 KiB each. Both selections share port `0x94`,
 so changing the upper bank can also change the lower bank if you change bit 7.
 
-[![Two 512 KiB SRAM chips and one 32 KiB SRAM chip](img/renders/p2000t-1056kb.png)](img/renders/p2000t-1056kb.png)
+[![Two 512 KiB SRAM chips and one 32 KiB SRAM chip](img/previews/p2000t-1056kb.webp)](img/renders/p2000t-1056kb.png)
 
 <details>
 <summary>Bare, assembled and installed boards</summary>
 
 **Unpopulated PCB**
 
-![Unpopulated RAM board](img/ram_expansion_board_1056_04.png)
+[![Unpopulated RAM board](img/previews/ram_expansion_board_1056_04.webp)](img/ram_expansion_board_1056_04.png)
 
 **Populated PCB**
 
-![Populated RAM board](img/ram_expansion_board_1056_05.png)
+[![Populated RAM board](img/previews/ram_expansion_board_1056_05.webp)](img/ram_expansion_board_1056_05.png)
 
 **Installed PCB**
 
-![Installed 1056 KiB RAM board](img/ram_expansion_board_1056_01.jpg)
+[![Installed 1056 KiB RAM board](img/previews/ram_expansion_board_1056_01.webp)](img/ram_expansion_board_1056_01.jpg)
 
 </details>
 
@@ -216,18 +216,18 @@ This is the largest expansion. One 32 KiB SRAM provides two selectable 16 KiB
 banks, and four 512 KiB SRAMs provide 256 banks of 8 KiB each. Separate ports
 let you switch the two memory regions independently.
 
-[![Four 512 KiB SRAM chips and one 32 KiB SRAM chip](img/renders/p2000t-2080kb.png)](img/renders/p2000t-2080kb.png)
+[![Four 512 KiB SRAM chips and one 32 KiB SRAM chip](img/previews/p2000t-2080kb.webp)](img/renders/p2000t-2080kb.png)
 
 <details>
 <summary>Assembled and installed boards</summary>
 
 **Populated PCB**
 
-![Populated RAM board](img/ram_expansion_board_2080_01.jpg)
+[![Populated RAM board](img/previews/ram_expansion_board_2080_01.webp)](img/ram_expansion_board_2080_01.jpg)
 
 **Installed PCB**
 
-![Installed 2080 KiB RAM board](img/ram_expansion_board_2080_02.jpg)
+[![Installed 2080 KiB RAM board](img/previews/ram_expansion_board_2080_02.webp)](img/ram_expansion_board_2080_02.jpg)
 
 </details>
 
@@ -260,7 +260,7 @@ The following steps apply to all six boards.
 1. Locate the 2 × 20 pin header on the mainboard directly behind the cartridge
    slots. Align J1 with both rows of pins and seat the expansion board.
 
-   ![Expansion board fitted behind the P2000T cartridge slots](img/ram_expansion_placement_02.jpg)
+   [![Expansion board fitted behind the P2000T cartridge slots](img/previews/ram_expansion_placement_02.webp)](img/ram_expansion_placement_02.jpg)
 
 2. Identify ground and +5 V on the power supply board using the diagram.
 
@@ -269,7 +269,7 @@ The following steps apply to all six boards.
 3. Solder one wire to ground and one to +5 V. The example uses black for
    ground and red for +5 V.
 
-   ![Black ground wire and red +5 V wire soldered to the power supply board](img/ram_expansion_power.jpg)
+   [![Black ground wire and red +5 V wire soldered to the power supply board](img/previews/ram_expansion_power.webp)](img/ram_expansion_power.jpg)
 
 4. Verify the wiring with a multimeter before connecting the leads to J3.
    Connect ground to **−** and +5 V to **+**. Leave J2 empty.
