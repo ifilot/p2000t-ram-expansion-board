@@ -18,36 +18,39 @@
  *                                                                        *
  **************************************************************************/
 
-#ifndef _TERMINAL_H
-#define _TERMINAL_H
+#ifndef RAMTESTER_TERMINAL_H
+#define RAMTESTER_TERMINAL_H
 
-#include <stdio.h>
-#include <string.h>
-#include "memory.h"
-#include "constants.h"
+#include <stdint.h>
 
-#define LINELENGTH 40
-#define TERMBUFFER_PADDING 10
-#define BLINK_INTERVAL 500 // ms
-#define TIMER_INTERVAL 20
+enum check {
+    CHECK_HIGH_PROBE,
+    CHECK_REGISTER,
+    CHECK_BASE_RAM,
+    CHECK_FIXED_RAM,
+    CHECK_RETENTION,
+    CHECK_PATTERN_55,
+    CHECK_PATTERN_AA,
+    CHECK_PATTERN_00,
+    CHECK_PATTERN_FF,
+    CHECK_COUNT
+};
 
-// these (global) variables are used to track the terminal
-extern uint8_t _terminal_curline;
-extern uint8_t _terminal_maxlines;
-extern uint8_t _terminal_startline;
-extern uint8_t _terminal_endline;
-extern uint16_t _prevcounter;
+enum check_status {
+    CHECK_WAITING,
+    CHECK_RUNNING,
+    CHECK_PASSED,
+    CHECK_FAILED,
+    CHECK_SKIPPED,
+    CHECK_ABSENT
+};
 
-extern char termbuffer[LINELENGTH + TERMBUFFER_PADDING]; // some additional padding for safety
+void terminal_init(void);
+void terminal_expansion(uint16_t banks, uint16_t kib);
+void terminal_result(uint8_t check, uint8_t status, uint16_t bad_banks);
+void terminal_activity(const char *text, uint16_t position, uint16_t total);
+void terminal_note(const char *text);
+void terminal_progress(uint8_t completed, uint8_t color);
+void terminal_finish(uint8_t passed, uint8_t failed, uint8_t skipped, uint8_t expansion);
 
-void terminal_init(uint8_t, uint8_t);
-void terminal_printtermbuffer(void);
-void terminal_redoline(void);
-void terminal_scrollup(void);
-void terminal_backup_line(void);
-
-void print_error(char* str);
-void print_info(char* str, uint8_t backup_line);
-void print_inline_color(char* str, uint8_t color);
-
-#endif // _TERMINAL_H
+#endif

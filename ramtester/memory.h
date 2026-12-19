@@ -18,22 +18,17 @@
  *                                                                        *
  **************************************************************************/
 
-#ifndef _MEMORY_H
-#define _MEMORY_H
+#ifndef RAMTESTER_MEMORY_H
+#define RAMTESTER_MEMORY_H
 
-#define LOWMEM          0x7000 // starting point of lower memory
-#define HIGHMEM_START   0xA000 // start address of upper memory
-#define HIGHMEM_STOP    0xDFFF // end address of upper memory
-#define BANKMEM_START   0xE000 // starting point of bankable memory
-#define BANKMEM_STOP    0xFFFF // starting point of bankable memory
-#define BANK_BYTES      0x2000 // number of bytes per bank
-#define STACK           0x9F00 // lower position of the stack
-#define NUMBANKS        6
+#define LOWMEM        0x7000u  /* Below this point, RAM contains system and CRT data. */
+#define STACK         0x9F00u  /* Lower boundary of the reserved stack. */
+#define HIGHMEM_START 0xA000u
+#define HIGHMEM_STOP  0xDFFFu
+#define BANKMEM_START 0xE000u
+#define BANK_BYTES    0x2000u
 
-extern char* memory;
-extern char* vidmem;
-extern char* keymem;
-extern char* highmem;
-extern char* bankmem;
+extern char *const memory;
+extern char *const vidmem;
 
-#endif // _MEMORY_H
+#endif

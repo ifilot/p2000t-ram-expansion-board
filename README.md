@@ -281,15 +281,21 @@ The following steps apply to all six boards.
 ### RAM tester cartridge
 
 The [RAM tester](ramtester/) counts distinct 8 KiB banks, checks the bank
-register and writes test patterns to RAM. Save any work first. The tests
-overwrite memory.
+register and writes test patterns to RAM. The dashboard shows how many banks
+it has found, which bank or pattern it is testing, and the first failure.
+Save your work before booting the cartridge. The tests overwrite memory.
 
 1. Download `RAMTEST.BIN` from the [project releases](https://github.com/ifilot/p2000t-ram-expansion-board/releases).
 2. Write the binary to a SLOT1 cartridge, insert it in SLOT1 and boot the P2000T.
 3. Compare the detected bank count with the [bank table](#bank-selection).
    Check the register readback and memory results as well as the final summary.
 
-![RAM tester showing the results of a completed test](img/ramtester.png)
+To build with z88dk, run `make -C ramtester`. The build produces a 16 KiB
+cartridge image at `ramtester/RAMTEST.BIN`.
+
+![RAM tester 1.0.0 dashboard with all checks passed on a 128 KiB expansion](img/ramtester.webp)
+
+[Original PNG](img/ramtester.png)
 
 ### Testing bank switching in BASIC
 

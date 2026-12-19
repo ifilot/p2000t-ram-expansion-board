@@ -18,12 +18,9 @@
  *                                                                        *
  **************************************************************************/
 
-#ifndef _CONFIG_H
-#define _CONFIG_H
+#ifndef RAMTESTER_CONFIG_H
+#define RAMTESTER_CONFIG_H
 
-#define __VERSION__ "0.7.0"
-
-#define TRUE  1
-#define FALSE 0
+#define RAMTEST_VERSION "1.0.0"
 
 #endif

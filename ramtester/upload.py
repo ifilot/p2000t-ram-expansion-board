@@ -4,14 +4,15 @@
 # Requirements: pyserial and tqdm modules
 #
 
-import numpy as np
+from pathlib import Path
+
 import serial
 import serial.tools.list_ports
 from tqdm import tqdm
 
 def main():
     ser = connect()
-    upload_rom(ser, 'main.rom', 3)
+    upload_rom(ser, Path(__file__).with_name('RAMTEST.BIN'), 3)
     ser.close()
 
 def connect():
@@ -63,9 +64,9 @@ def upload_rom(ser, filename, bank=0):
     if rsp != bytearray([0xBF,0xB7]):
         raise Exception("Incorrect chip id.")
         
-    f = open(filename, 'rb')
-    data = bytearray(f.read())
-    f.close()
+    data = bytearray(Path(filename).read_bytes())
+    if not 0 < len(data) <= 16 * 1024:
+        raise ValueError('Expected a non-empty ROM of at most 16 KiB')
     
     # wipe second bank
     print('Wiping bank %i' % bank)
@@ -74,20 +75,18 @@ def upload_rom(ser, filename, bank=0):
         res = ser.read(8)
         res = ser.read(2)
 
-    # expand data to first 256 byte increment
-    sz = len(data)
-    exp = (sz // 256 + 1) * 256
-    data.extend(np.zeros(exp - sz))
+    data.extend(bytes(-len(data) % 256))
     
     offset = bank * 16 * 1024 // 256
 
     print('Writing data to bank %i' % bank)
-    for i in tqdm(range(0, exp // 256)):
+    for i in tqdm(range(len(data) // 256)):
         ser.write(b'WRBK%04X' % (i + offset))
         res = ser.read(8)
         parcel = data[i*256:(i+1)*256]
         ser.write(parcel)
-        checksum = np.uint8(ser.read(1)[0])
+        if len(ser.read(1)) != 1:
+            raise IOError('Programmer did not return a checksum')
         
         
 if __name__ == '__main__':

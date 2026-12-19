@@ -18,24 +18,22 @@
  *                                                                        *
  **************************************************************************/
 
-#ifndef _CONSTANTS_H
-#define _CONSTANTS_H
+#ifndef RAMTESTER_CONSTANTS_H
+#define RAMTESTER_CONSTANTS_H
 
-// variables for screen colors
-#define COL_NONE    0x00
-#define COL_RED     0x01
-#define COL_GREEN   0x02
-#define COL_YELLOW  0x03
-#define COL_BLUE    0x04
-#define COL_MAGENTA 0x05
-#define COL_CYAN    0x06
-#define COL_WHITE   0x07
-#define TEXT_DOUBLE 0x0D
+/* SAA5050 control codes and mosaic characters. */
+#define COL_RED             0x01
+#define COL_GREEN           0x02
+#define COL_YELLOW          0x03
+#define COL_BLUE            0x04
+#define COL_CYAN            0x06
+#define COL_WHITE           0x07
+#define TEXT_DOUBLE         0x0D
+#define TEXT_MOSAIC         0x10
+#define TEXT_SEPARATED      0x1A
+#define TEXT_BLACK_BACKGROUND 0x1C
+#define TEXT_NEW_BACKGROUND 0x1D
+#define GRAPH_BOTTOM        0x70
+#define GRAPH_BLOCK         0x7F
 
-#define GRAPH_GREEN 147
-#define GRAPH_WHITE 151
-#define GRAPH_BLOCK 127
-
-#define INPUTLENGTH 40
-
-#endif // _CONSTANTS_H
+#endif
